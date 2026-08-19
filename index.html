@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>goldKinkq.com</title>
+    <style>
+        body {
+            background-color: #0b0e14;
+            color: #8b949e;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 25px;
+            width: 400px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        h2 { color: #ff5555; margin-bottom: 20px; letter-spacing: 1px; }
+        textarea {
+            width: 100%;
+            height: 200px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #ffffff;
+            padding: 10px;
+            resize: none;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+        .options { text-align: left; margin: 15px 0; color: #c9d1d9; }
+        button {
+            width: 100%;
+            background-color: #ff5555;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .footer { margin-top: 20px; font-size: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>goldKinkq Obfuscator</h2>
+        <textarea id="scriptInput" placeholder="Paste your script here..."></textarea>
+        
+        <div class="options">
+            <label><input type="checkbox"> Key (Enable Access)</label><br>
+            <label><input type="checkbox"> Custom ID</label>
+        </div>
+
+        <button onclick="processScript()">Obfuscate</button>
+
+        <div class="footer">
+            Secure script with goldKinkq Engine<br>
+            Published: August 19, 2026
+        </div>
+    </div>
+
+    <script>
+        function processScript() {
+            const script = document.getElementById('scriptInput').value;
+            if (!script.trim()) {
+                alert('Please paste a script first!');
+                return;
+            }
+            // จำลองการสร้างลิงก์ (สำหรับการใช้งานจริง แนะนำให้ใช้ Pastebin API หรือระบบ Backend)
+            const randomId = Math.random().toString(36).substring(2, 10);
+            const rawLink = `https://pastebin.com/raw/${randomId}`;
+            const loadstring = `loadstring(game:HttpGet("${rawLink}"))()`;
+            
+            prompt("คัดลอก Loadstring ของคุณ:", loadstring);
+        }
+    </script>
+</body>
+</html>
